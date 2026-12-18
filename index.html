@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INTUITY — A1 to A2 Progress Test 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400..600&family=Anton&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#F3F1ED;color:#14110E;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,textarea,input{font-family:inherit;color:inherit}button{cursor:pointer}
+.app{height:100dvh;max-width:760px;margin:0 auto;display:flex;flex-direction:column;padding:0 16px env(safe-area-inset-bottom,0px)}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:12px 0 9px;border-bottom:1px solid #CFC8BC;flex:none}
+.back,.lvl{min-width:88px;font:600 .66rem 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#4A4541;text-decoration:none}
+.lvl{text-align:right;color:#6B645C}.lvl b{color:#14110E}
+.ttl{text-align:center;line-height:1}
+.ttl b{display:block;font:400 1.3rem Anton,Impact,sans-serif;letter-spacing:.14em}
+.ttl span{display:block;margin-top:3px;font:600 .6rem 'Geist Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#6B645C}
+.stage{flex:1;min-height:0;overflow:auto;padding:14px 0 18px;display:flex;flex-direction:column}
+.kicker{display:flex;align-items:center;gap:9px;font:600 .64rem 'Geist Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#6B645C}
+.kicker:before{content:"";width:18px;height:6px;background:#C2956E}
+h2{font:400 clamp(1.6rem,6vw,2.3rem)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:8px 0}
+.lp{margin:0 0 12px;font-size:.95rem;line-height:1.45;color:#3A3530}
+.card{background:#FBF8F3;border:1px solid #E2DBD1;border-radius:20px;padding:18px;box-shadow:0 26px 44px -32px rgba(20,17,14,.55)}
+.meta{display:flex;justify-content:space-between;gap:10px;font:500 .62rem/1.2 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8A837A;margin:0 0 7px}
+.meta b{color:#14110E}
+.pb{height:4px;border-radius:4px;background:rgba(118,118,128,.16);overflow:hidden;margin-bottom:12px}
+.pb i{display:block;height:100%;background:#C2956E}
+.secs{display:grid;gap:6px;margin:6px 0 14px;padding:0;list-style:none}
+.secs li{display:flex;align-items:center;gap:10px;background:#F6F2EA;border:1px solid #E2DBD1;border-radius:12px;padding:9px 12px;font-weight:600;font-size:.95rem}
+.secs li span{flex:none;width:24px;height:24px;border-radius:50%;background:#14110E;color:#FBF8F3;display:grid;place-items:center;font:600 .68rem 'Geist Mono',monospace}
+.secs li small{margin-left:auto;font:500 .6rem 'Geist Mono',monospace;color:#8A837A}
+.sent{font:400 clamp(1.2rem,4.6vw,1.6rem)/1.5 Geist,sans-serif;margin:14px 0 18px}
+.hint{font-size:.85rem;color:#6B645C;margin:-8px 0 14px}
+.slot{display:inline-block;min-width:6.5ch;padding:0 8px;border-bottom:2px solid #14110E;background:rgba(194,149,110,.14);border-radius:6px 6px 0 0;text-align:center;font-weight:700}
+.opts{display:grid;gap:10px}
+.opts button{min-height:54px;border-radius:16px;border:1px solid #DDD7CD;background:#FBF8F3;font:600 1.05rem Geist,sans-serif;padding:8px 16px;text-align:left}
+.opts button.pick{background:#14110E;color:#FBF8F3;border-color:#14110E}
+.txt{width:100%;min-height:54px;border-radius:16px;border:2px solid #DDD7CD;background:#fff;font:600 1.1rem Geist,sans-serif;padding:10px 16px}
+.txt:focus,.opts button:focus-visible,.btn:focus-visible,.tile:focus-visible{outline:3px solid #C2956E;outline-offset:2px}
+textarea.txt{min-height:140px;font-weight:400;font-size:1rem;line-height:1.5;resize:vertical}
+.line{min-height:54px;border-bottom:2px solid #14110E;display:flex;flex-wrap:wrap;gap:8px;padding:6px 0;margin-bottom:14px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tile{min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid #DDD7CD;background:#FBF8F3;font:600 1rem Geist,sans-serif}
+.line .tile{background:#14110E;color:#FBF8F3;border-color:#14110E}
+.chk{display:grid;gap:8px;margin:12px 0 0}
+.chk label{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;line-height:1.35}
+.chk input{width:20px;height:20px;flex:none;accent-color:#14110E}
+.wc{font:500 .7rem 'Geist Mono',monospace;color:#6B645C;margin-top:6px}
+.nav{display:flex;gap:10px;margin-top:14px;flex:none}
+.btn{flex:1;min-height:50px;border-radius:999px;border:0;background:rgba(118,118,128,.14);font:600 .72rem/1.1 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:0 14px}
+.btn.go{background:#14110E;color:#FBF8F3}
+.btn:disabled{opacity:.35;cursor:default}
+.big{font:400 clamp(3.2rem,16vw,5.4rem)/1 Anton,Impact,sans-serif}
+.big small{font-size:.4em;color:#8A837A}
+.verdict{font:600 1rem/1.4 Geist,sans-serif;margin:6px 0 4px}
+.bars{display:grid;gap:8px;margin:14px 0}
+.br{display:grid;grid-template-columns:1fr 38px;gap:4px 10px;align-items:center;font-size:.9rem;font-weight:600}
+.br i{grid-column:1/3;display:block;height:6px;border-radius:6px;background:rgba(118,118,128,.16);overflow:hidden}
+.br i u{display:block;height:100%;background:#4F6E63}
+.br.low i u{background:#B5583A}.br.mid i u{background:#C2956E}
+.br span{text-align:right;font:600 .78rem 'Geist Mono',monospace}
+.rv{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.rv li{background:#F3EEE5;border-radius:12px;padding:10px 12px;font-size:.95rem;line-height:1.4}
+.rv .no{color:#B5583A;text-decoration:line-through;font-weight:600}.rv .yes{color:#4F6E63;font-weight:700}
+.row{display:grid;gap:10px;margin-top:14px}
+@media (max-width:440px){.app{padding:0 12px}.back,.lvl{min-width:70px;font-size:.58rem}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hd">
+    <a class="back" href="/">← Grammar</a>
+    <div class="ttl"><b>INTUITY</b><span>Progress Test 2</span></div>
+    <span class="lvl">A1 <b>→ A2</b></span>
+  </header>
+  <main class="stage" id="stage"></main>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const norm=s=>String(s).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim();
+let best='';try{best=localStorage.getItem('intuity.pt2.best')||''}catch(e){}
+
+/* choice: [sentence, correct, wrong, wrong, why] · typed: [sentence, [accepted], hint] · order: [words split by " / ", [accepted sentences]] */
+const SEC=[
+{n:'Vocabulary in context',t:'c',q:[
+ ['My mother\'s sister is my ___.','aunt','uncle','cousin','Mother\'s sister = <b>aunt</b>.'],
+ ['I eat cereal for ___ in the morning.','breakfast','dinner','lunch','The morning meal is <b>breakfast</b>.'],
+ ['It is raining. Take your ___.','umbrella','sunglasses','towel','You use an <b>umbrella</b> in the rain.'],
+ ['In winter I wear a warm ___.','coat','T-shirt','shorts','A <b>coat</b> keeps you warm.'],
+ ['I need bread. I am going to the ___.','bakery','library','bank','You buy bread at a <b>bakery</b>.'],
+ ['Wednesday comes after ___.','Tuesday','Thursday','Monday','<b>Tuesday</b> → Wednesday → Thursday.']]},
+{n:'Social language',t:'c',q:[
+ ['A: Hello, I\'m Sam.<br>B: ___','Nice to meet you, Sam.','See you soon.','You\'re welcome.','When you meet someone: <b>Nice to meet you</b>.'],
+ ['A: Thank you very much!<br>B: ___','You\'re welcome.','Excuse me.','I\'m fine.','Reply to thanks: <b>You\'re welcome</b>.'],
+ ['A: How are you?<br>B: ___','Fine, thanks. And you?','I am twenty.','Yes, please.','<b>Fine, thanks. And you?</b> is the natural reply.'],
+ ['To ask a stranger the way, start with: "___, where is the station?"','Excuse me','Goodbye','Happy birthday','To get attention politely: <b>Excuse me</b>.'],
+ ['A: Would you like some coffee?<br>B: ___','Yes, please.','Yes, I am.','It is good.','Accepting an offer: <b>Yes, please</b>.'],
+ ['A: Let\'s go to the beach on Saturday.<br>B: ___','Good idea!','You\'re welcome.','Happy birthday!','Accepting a suggestion: <b>Good idea!</b>']]},
+{n:'Type the missing word',t:'t',q:[
+ ['My sister ___ in a hospital. (work)',['works'],'Present simple, she → add -s.'],
+ ['Yesterday we ___ fish for dinner. (eat)',['ate'],'Past simple of eat: <b>ate</b>.'],
+ ['What time ___ you get up?',['do'],'Present simple question with you: <b>do</b>.'],
+ ['There ___ two books on the table.',['are'],'Plural → <b>there are</b>.'],
+ ['She is ___ than her brother. (tall)',['taller'],'Short adjective: <b>taller</b>.'],
+ ['The opposite of "empty" is f___.',['full'],'empty ↔ <b>full</b>.']]},
+{n:'Build the sentence',t:'o',q:[
+ ['do / you / where / live',['Where do you live']],
+ ['I / always / have / breakfast / at seven',['I always have breakfast at seven','At seven I always have breakfast']],
+ ['is / there / a / bank / near here',['Is there a bank near here']],
+ ['we / going / are / to / visit / Madeira',['We are going to visit Madeira']],
+ ['can / you / me / help / please',['Can you help me please','Please can you help me']],
+ ['was / she / yesterday / not / at school',['She was not at school yesterday','Yesterday she was not at school','She wasnt at school yesterday']]]}
+];
+const CHECK=['I wrote at least 30 words.','I used capital letters and full stops.','My verbs are in the right tense (present or past).','I used a linking word: and, but, because or then.','I gave at least one detail: a time, a place or an opinion.'];
+const nAuto=SEC.reduce((a,s)=>a+s.q.length,0);
+const stage=$('stage');let st;
+
+function build(){
+ const l=[];
+ SEC.forEach((s,si)=>s.q.forEach(q=>{
+  if(s.t==='c')l.push({si,t:'c',s:q[0],ans:[q[1]],shown:q[1],opts:shuf([q[1],q[2],q[3]]),why:q[4],pick:null});
+  else if(s.t==='t')l.push({si,t:'t',s:q[0],ans:q[1],shown:q[1][0],why:q[2],pick:null});
+  else{const w=q[0].split(' / ');l.push({si,t:'o',w,tiles:shuf(w),built:[],ans:q[1],shown:q[1][0]+'.',pick:null})}
+ }));
+ return l;
+}
+const right=x=>x.pick!==null&&x.ans.some(a=>norm(a)===norm(x.pick));
+function drawStart(){
+ stage.innerHTML='<div class="card"><div class="kicker">Words, social English, writing</div><h2>Progress test 2</h2>'+
+ '<p class="lp">This test checks what test 1 does not: vocabulary, everyday conversation, and your own written English. Here you <b>type</b> and <b>build</b> answers yourself, then write a short text. No speaking or listening.</p>'+
+ '<ol class="secs">'+SEC.map((s,i)=>'<li><span>'+(i+1)+'</span>'+esc(s.n)+'<small>'+s.q.length+'</small></li>').join('')+'<li><span>5</span>Guided writing<small>SELF-CHECK</small></li></ol>'+
+ (best?'<p class="lp">Your best score: <b>'+esc(best)+' / '+nAuto+'</b></p>':'')+
+ '<div class="row"><button class="btn go" id="go">Start the test</button></div></div>';
+ $('go').onclick=()=>{st={list:build(),i:0,w:{text:'',ticks:[]}};drawQ()};
+}
+function slotHTML(x,fill){return x.s.replace('___','<span class="slot">'+(fill?esc(fill):'&nbsp;')+'</span>')}
+function drawQ(){
+ const x=st.list[st.i],n=st.list.length,sec=SEC[x.si];
+ let body='';
+ if(x.t==='c')body='<p class="sent">'+slotHTML(x,x.pick)+'</p><div class="opts" id="op">'+x.opts.map(o=>'<button data-o="'+esc(o)+'" class="'+(o===x.pick?'pick':'')+'">'+esc(o)+'</button>').join('')+'</div>';
+ else if(x.t==='t')body='<p class="sent">'+esc(x.s)+'</p><input class="txt" id="in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" value="'+esc(x.pick||'')+'">';
+ else body='<p class="sent">Put the words in the correct order.</p><div class="line" id="ln"></div><div class="pool" id="pl"></div>';
+ stage.innerHTML='<div class="meta"><span>Section '+(x.si+1)+' / '+(SEC.length+1)+' · <b>'+esc(sec.n)+'</b></span><span>'+(st.i+1)+' / '+n+'</span></div>'+
+ '<div class="pb"><i style="width:'+(st.i/n*100)+'%"></i></div><div class="card">'+body+'</div>'+
+ '<div class="nav"><button class="btn" id="bk"'+(st.i?'':' disabled')+'>‹ Back</button><button class="btn go" id="nx"'+(x.pick===null?' disabled':'')+'>'+(st.i===n-1?'Writing task ›':'Next ›')+'</button></div>';
+ const nx=$('nx');
+ if(x.t==='c')[].forEach.call($('op').children,b=>b.onclick=()=>{x.pick=b.dataset.o;drawQ()});
+ if(x.t==='t')$('in').oninput=e=>{const v=e.target.value.trim();x.pick=v||null;nx.disabled=!v};
+ if(x.t==='o'){
+  const paint=()=>{
+   $('ln').innerHTML='';$('pl').innerHTML='';
+   x.built.forEach((ti,k)=>{const b=document.createElement('button');b.className='tile';b.textContent=x.tiles[ti];b.onclick=()=>{x.built.splice(k,1);set()};$('ln').appendChild(b)});
+   x.tiles.forEach((w,ti)=>{if(x.built.indexOf(ti)<0){const b=document.createElement('button');b.className='tile';b.textContent=w;b.onclick=()=>{x.built.push(ti);set()};$('pl').appendChild(b)}});
+  };
+  const set=()=>{x.pick=x.built.length===x.tiles.length?x.built.map(i=>x.tiles[i]).join(' '):null;nx.disabled=x.pick===null;paint()};
+  paint();
+ }
+ $('bk').onclick=()=>{st.i--;drawQ()};
+ nx.onclick=()=>{if(x.pick===null)return;if(st.i===n-1)drawWrite();else{st.i++;drawQ()}};
+}
+function drawWrite(){
+ const w=st.w;
+ stage.innerHTML='<div class="meta"><span>Section '+(SEC.length+1)+' / '+(SEC.length+1)+' · <b>Guided writing</b></span><span>Last step</span></div><div class="pb"><i style="width:100%"></i></div>'+
+ '<div class="card"><div class="kicker">Write</div><h2>My weekend</h2><p class="lp">Write 3 to 5 sentences about your last weekend, or about a person in your family. Then check your own text honestly.</p>'+
+ '<textarea class="txt" id="tx" aria-label="Your text">'+esc(w.text)+'</textarea><div class="wc" id="wc"></div>'+
+ '<div class="chk">'+CHECK.map((c,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(w.ticks[i]?' checked':'')+'>'+esc(c)+'</label>').join('')+'</div></div>'+
+ '<div class="nav"><button class="btn" id="bk">‹ Back</button><button class="btn go" id="nx">See my result</button></div>';
+ const cnt=()=>{const n=(w.text.trim().match(/\S+/g)||[]).length;$('wc').textContent=n+' words'};
+ cnt();
+ $('tx').oninput=e=>{w.text=e.target.value;cnt()};
+ [].forEach.call(document.querySelectorAll('.chk input'),c=>c.onchange=()=>{w.ticks[+c.dataset.i]=c.checked});
+ $('bk').onclick=()=>{st.i=st.list.length-1;drawQ()};
+ $('nx').onclick=drawResult;
+}
+function drawResult(){
+ const l=st.list,score=l.filter(right).length,pct=Math.round(score/nAuto*100),wrong=l.filter(x=>!right(x));
+ const wr=st.w.ticks.filter(Boolean).length;
+ try{if(score>(+best||0)){best=String(score);localStorage.setItem('intuity.pt2.best',best)}}catch(e){}
+ const verdict=pct>=85?'Excellent. Your vocabulary and everyday English are ready for A2.':pct>=65?'Good work. Review the mistakes below.':'A solid start. Revise the sections in red and try again.';
+ const rows=SEC.map((s,si)=>{const q=l.filter(x=>x.si===si);return{n:s.n,t:q.length,ok:q.filter(right).length}}).concat([{n:'Guided writing (self-check)',t:5,ok:wr}]);
+ const bar=r=>{const p=r.ok/r.t*100;return '<div class="br '+(p<60?'low':p<85?'mid':'')+'"><div>'+esc(r.n)+'</div><span>'+r.ok+'/'+r.t+'</span><i><u style="width:'+p+'%"></u></i></div>'};
+ const rv=wrong.map(x=>'<li>'+(x.t==='o'?'Word order':slotHTML(x,x.shown))+'<br>Your answer: <span class="no">'+esc(x.pick)+'</span> → <span class="yes">'+esc(x.shown)+'</span>'+(x.why?'<br><small>'+x.why+'</small>':'')+'</li>').join('');
+ stage.innerHTML='<div class="card"><div class="kicker">Your result</div><div class="big">'+score+'<small> / '+nAuto+'</small></div>'+
+ '<div class="verdict">'+pct+'% · '+verdict+'</div><div class="bars">'+rows.map(bar).join('')+'</div>'+
+ '<p class="lp">Writing is not marked by the computer. Show your text to your teacher for feedback.</p>'+
+ (wrong.length?'<div class="kicker">Review errors ('+wrong.length+')</div><ul class="rv">'+rv+'</ul>':'')+
+ '<div class="row"><button class="btn go" id="rt">Take the test again</button></div></div>';
+ $('rt').onclick=drawStart;
+}
+drawStart();
+})();
+</script>
+</body>
+</html>
